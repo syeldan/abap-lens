@@ -59,8 +59,9 @@ Prompts: `analyze-z-report`, `prepare-change`, `review-cds`, `dump-triage`.
 
 ## Quick start
 
-**1. SAP side** (once per system): pull [`abap/`](abap/) with abapGit and follow
-[`abap/INSTALL.md`](abap/INSTALL.md): authorization object, ICF node, role, switch operations on.
+**1. SAP side** (once per system): pull [`abap/`](abap/) with abapGit — classes, tables, authorization object
+and ICF node come with it — then follow [`abap/INSTALL.md`](abap/INSTALL.md): activate the ICF node, assign the role,
+switch operations on.
 
 **2. Config file** `~/.config/abap-lens/config.json` (Windows: `%USERPROFILE%\AppData\Roaming\abap-lens\config.json`):
 

@@ -189,3 +189,4 @@ CLASS zcl_devapi_op_ddic_table IMPLEMENTATION.
   ENDMETHOD.
 
 ENDCLASS.
+

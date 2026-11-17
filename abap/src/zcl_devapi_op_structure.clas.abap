@@ -315,3 +315,4 @@ CLASS zcl_devapi_op_structure IMPLEMENTATION.
   ENDMETHOD.
 
 ENDCLASS.
+

@@ -116,3 +116,4 @@ CLASS zcl_devapi_op_ddic_cds IMPLEMENTATION.
   ENDMETHOD.
 
 ENDCLASS.
+

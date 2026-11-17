@@ -336,3 +336,4 @@ CLASS zcl_devapi_op_syntax IMPLEMENTATION.
   ENDMETHOD.
 
 ENDCLASS.
+

@@ -177,3 +177,4 @@ CLASS zcl_devapi_op_dumps_detail IMPLEMENTATION.
   ENDMETHOD.
 
 ENDCLASS.
+

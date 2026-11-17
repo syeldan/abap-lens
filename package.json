@@ -18,6 +18,15 @@
     "abap-unit"
   ],
   "license": "MIT",
+  "author": "Süleyman Yeldan (https://github.com/syeldan)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syeldan/abap-lens.git"
+  },
+  "homepage": "https://github.com/syeldan/abap-lens#readme",
+  "bugs": {
+    "url": "https://github.com/syeldan/abap-lens/issues"
+  },
   "type": "module",
   "main": "dist/index.js",
   "bin": {

@@ -10,7 +10,7 @@ No environment variables are needed. All settings live in the config file
 
 One server entry = one SAP system. Register `abap-lens-dev`, `abap-lens-qas`, … as separate entries.
 
-> Before the package is on npm, run it from a local clone instead:
+> To run from a local clone instead of npm:
 > command `node`, args `/path/to/abap-lens/dist/index.js --system dev` (after `npm ci && npm run build`).
 
 ---

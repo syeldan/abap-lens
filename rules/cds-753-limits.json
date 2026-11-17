@@ -1,0 +1,93 @@
+{
+  "release": "7.53",
+  "note": "Static checks for DDL text on SAP NetWeaver / S/4HANA ABAP 7.53 (classic DDIC-based CDS). Patterns are case-insensitive regexes applied to the DDL with comments removed. severity: error = not available on 7.53; warning = verify in your development system. Copy this file and point team.cdsRules at it to adapt the rules to your release.",
+  "rules": [
+    {
+      "id": "VIEW_ENTITY",
+      "severity": "error",
+      "pattern": "\\bdefine\\s+(root\\s+)?view\\s+entity\\b",
+      "message": "`define view entity` (CDS view entities) needs 7.55+. Use `define view` with @AbapCatalog.sqlViewName."
+    },
+    {
+      "id": "EXTEND_VIEW_ENTITY",
+      "severity": "error",
+      "pattern": "\\bextend\\s+view\\s+entity\\b",
+      "message": "`extend view entity` needs 7.55+. Use `extend view` with @AbapCatalog.sqlViewAppendName."
+    },
+    {
+      "id": "ROOT_VIEW",
+      "severity": "error",
+      "pattern": "\\bdefine\\s+root\\s+view\\b",
+      "message": "RAP root views (`define root view`) are not supported here; no RAP on 7.53."
+    },
+    {
+      "id": "COMPOSITION",
+      "severity": "error",
+      "pattern": "\\bcomposition\\s*(\\[|of\\b)",
+      "message": "`composition` (RAP) is not available on 7.53."
+    },
+    {
+      "id": "PROVIDER_CONTRACT",
+      "severity": "error",
+      "pattern": "\\bprovider\\s+contract\\b",
+      "message": "`provider contract` needs 7.56+."
+    },
+    {
+      "id": "PROJECTION_ON",
+      "severity": "error",
+      "pattern": "\\bas\\s+projection\\s+on\\b",
+      "message": "Projection views (`as projection on`) need 7.54+/RAP."
+    },
+    {
+      "id": "CUSTOM_ENTITY",
+      "severity": "warning",
+      "pattern": "\\bdefine\\s+custom\\s+entity\\b",
+      "message": "Custom entities need 7.54+ — verify in your development system before using."
+    },
+    {
+      "id": "NEW_DATE_TYPES",
+      "severity": "error",
+      "pattern": "\\babap\\.(datn|timn|utcl)\\b",
+      "message": "Types abap.datn/timn/utcl need 7.54+/7.55+. Use abap.dats/abap.tims/timestamp."
+    },
+    {
+      "id": "TO_MIXED",
+      "severity": "warning",
+      "pattern": "\\bto_mixed\\s*\\(|\\bto_upper\\s*\\(|\\bto_lower\\s*\\(",
+      "message": "Not a 7.53 CDS SQL function; use upper()/lower() and verify."
+    },
+    {
+      "id": "UTCL_FUNCS",
+      "severity": "error",
+      "pattern": "\\butcl_(current|add_seconds|seconds_between)\\s*\\(",
+      "message": "utcl_* functions need 7.54+. Use tstmp_* functions."
+    },
+    {
+      "id": "DATN_FUNCS",
+      "severity": "error",
+      "pattern": "\\bdatn_(add_days|add_months|days_between)\\s*\\(",
+      "message": "datn_* functions need 7.55+. Use dats_* functions."
+    },
+    {
+      "id": "SESSION_VARIABLE_ANNOT",
+      "severity": "warning",
+      "pattern": "@Environment\\.systemField\\s*:\\s*#SYSTEM_TIME",
+      "message": "#SYSTEM_TIME — verify on 7.53."
+    },
+    {
+      "id": "LPAD_IN_JOIN",
+      "severity": "warning",
+      "pattern": "\\bon\\b[^;{]*?\\blpad\\s*\\(",
+      "message": "lpad() in a join condition prevents index use — join directly on the indexed key."
+    }
+  ],
+  "required": [
+    {
+      "id": "SQL_VIEW_NAME",
+      "when": "\\bdefine\\s+view\\b(?!\\s+entity)",
+      "pattern": "@AbapCatalog\\.sqlViewName\\s*:",
+      "severity": "error",
+      "message": "Classic `define view` needs @AbapCatalog.sqlViewName on 7.53."
+    }
+  ]
+}

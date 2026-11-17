@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+# never commit real configs or certificates
+config.json
+*.pem
+*.crt
+.env*

@@ -1,0 +1,75 @@
+{
+  "note": "Example team conventions for ABAP Lens. Copy this file, adapt it, and point team.conventions in your config at it. Read at runtime by sap_transport_text and sap_naming_check; no code change needed.",
+  "modules": [
+    "PP",
+    "SD",
+    "MM",
+    "QM",
+    "PM",
+    "FI",
+    "CO",
+    "HR",
+    "BC",
+    "TM",
+    "EWM",
+    "TRM",
+    "PS",
+    "EI",
+    "EF",
+    "AI",
+    "BW"
+  ],
+  "transport_text": {
+    "format": "MOD | DESCRIPTION | YYMMDD | ab | NN",
+    "max_length": 60,
+    "separator": " | ",
+    "date_format": "YYMMDD",
+    "default_initials": "ab",
+    "initials_pattern": "^[A-Za-z]{2,3}$",
+    "nn_pattern": "^[0-9]{2}$",
+    "description_uppercase": false,
+    "note": "E07T-AS4TEXT is CHAR60, so keep the text short. NN = running number of the change topic (01, 02, ...), not of the day."
+  },
+  "naming": {
+    "enforce_from": "2026-11-17",
+    "enforce_note": "Existing objects keep their names. Only objects created on/after enforce_from (TADIR created_on) or not yet in SAP are checked; older objects are reported as GRANDFATHERED.",
+    "type_prefixes": [
+      "ZCL_",
+      "ZCX_",
+      "ZIF_"
+    ],
+    "note": "Object name after its type prefix (ZCL_/ZCX_/ZIF_) is compared with the package rule. {MODULES} is replaced by the module list.",
+    "rules": [
+      {
+        "id": "module-numbered",
+        "description": "Z<MOD>_<NNN> packages: objects Z<MOD>_<NNN>_* preferred, Z<MOD>* accepted",
+        "package": "^Z({MODULES})_(\\d{3})$",
+        "preferred": [
+          "Z{1}_{2}_"
+        ],
+        "accepted": [
+          "Z{1}"
+        ]
+      },
+      {
+        "id": "company-area",
+        "description": "ZACME_<MOD|AREA>[_<TOPIC>] packages: objects <package>*, Z<MOD|AREA>* or Z<TOPIC>*",
+        "package": "^ZACME_([A-Z0-9]+)(?:_([A-Z0-9]+))?",
+        "preferred": [
+          "{0}",
+          "Z{1}",
+          "Z{2}"
+        ],
+        "accepted": []
+      }
+    ]
+  },
+  "alpha_padding": {
+    "MATNR": 18,
+    "TOR_ID": 20,
+    "VBELN": 10,
+    "AUFNR": 12,
+    "KUNNR": 10,
+    "LIFNR": 10
+  }
+}
